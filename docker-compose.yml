@@ -1,0 +1,33 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: noq
+      POSTGRES_PASSWORD: noqpass
+      POSTGRES_DB: noqdb
+    ports:
+      - "5432:5432"
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U noq -d noqdb"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+  api:
+    build: .
+    ports:
+      - "4000:4000"
+    env_file:
+      - apps/backend/.env
+    environment:
+      PORT: "4000"
+      DATABASE_URL: postgresql://noq:noqpass@db:5432/noqdb
+      DIRECT_URL: postgresql://noq:noqpass@db:5432/noqdb
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  db-data:
