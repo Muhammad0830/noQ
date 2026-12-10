@@ -33,12 +33,12 @@ export default function ProfileAvatarSection({
 
   const memberSince = user?.createdAt
     ? `${t("profile.memberSince")} ${new Date(
-      user.createdAt,
-    ).toLocaleDateString(locale, {
-      month: "numeric",
-      year: "numeric",
-      day: "numeric",
-    })}`
+        user.createdAt,
+      ).toLocaleDateString(locale, {
+        month: "numeric",
+        year: "numeric",
+        day: "numeric",
+      })}`
     : t("profile.memberSinceUnknown");
 
   const handleSaveImage = async () => {
@@ -49,6 +49,8 @@ export default function ProfileAvatarSection({
     setFile(null);
     setPreview(null);
   };
+
+  const avatarImageSrc = getImageUrl("user_avatars", user?.avatarUrl);
 
   return (
     <section className="relative border-slate-200 pb-6 text-center dark:border-white/10">
@@ -71,11 +73,11 @@ export default function ProfileAvatarSection({
             />
           ) : isLoading ? (
             <Skeleton className="h-full w-full rounded-full" />
-          ) : getImageUrl("user_avatars", user?.avatarUrl) ? (
-            <Image
-              src={getImageUrl("user_avatars", user?.avatarUrl) ?? ""}
+          ) : avatarImageSrc ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              src={avatarImageSrc}
               alt={user?.name || "Profile image"}
-              fill
               className="h-full w-full rounded-full object-cover"
             />
           ) : (
