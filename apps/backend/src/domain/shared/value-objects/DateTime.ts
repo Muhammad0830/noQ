@@ -1,111 +1,119 @@
-import { addMinutes as _addMinutes, addDays as _addDays, createDateTime, formatToDateString, formatToTimeString, subDays, differenceInMilliseconds, subMilliseconds } from "@noq/shared";
+import {
+  addMinutes as _addMinutes,
+  addDays as _addDays,
+  createDateTime,
+  formatToDateString,
+  formatToTimeString,
+  subDays,
+  differenceInMilliseconds,
+  subMilliseconds,
+} from "@noq/shared";
 
 export class DateTime {
-    constructor(
-        private readonly value: Date,
-    ) { }
+  constructor(private readonly value: Date) {}
 
-    static from(value: string | Date | number): DateTime {
-        const date = value instanceof Date ? new Date(value.getTime()) : new Date(value);
+  static from(value: string | Date | number): DateTime {
+    const date =
+      value instanceof Date ? new Date(value.getTime()) : new Date(value);
 
-        if (Number.isNaN(date.getTime())) {
-            throw new Error(`Invalid DateTime input: ${value}`);
-        }
-
-        return new DateTime(date);
+    if (Number.isNaN(date.getTime())) {
+      throw new Error(`Invalid DateTime input: ${value}`);
     }
 
-    static fromDateAndTime(date: string, time: string): DateTime {
-        const newDate = createDateTime(date, time);
+    return new DateTime(date);
+  }
 
-        if (Number.isNaN(newDate.getTime())) {
-            throw new Error(`Invalid DateTime input. date: ${date}, time: ${time}`);
-        }
+  static fromDateAndTime(date: string, time: string): DateTime {
+    const newDate = createDateTime(date, time);
 
-        return new DateTime(newDate);
+    if (Number.isNaN(newDate.getTime())) {
+      throw new Error(`Invalid DateTime input. date: ${date}, time: ${time}`);
     }
 
-    static now(): DateTime {
-        return new DateTime(new Date());
-    }
+    return new DateTime(newDate);
+  }
 
-    getValue(): Date {
-        return new Date(this.value.getTime());
-    }
+  static now(): DateTime {
+    return new DateTime(new Date());
+  }
 
-    getTime(): number {
-        return this.value.getTime();
-    }
+  getValue(): Date {
+    return new Date(this.value.getTime());
+  }
 
-    getDifference(other: DateTime): number {
-        return this.getTime() - other.getTime();
-    }
+  getTime(): number {
+    return this.value.getTime();
+  }
 
-    getDay(): number {
-        return this.getValue().getDay();
-    }
+  getDifference(other: DateTime): number {
+    return this.getTime() - other.getTime();
+  }
 
-    greaterThan(other: DateTime): boolean {
-        return this.value.getTime() > other.getValue().getTime();
-    }
+  getDay(): number {
+    return this.getValue().getDay();
+  }
 
-    lessThan(other: DateTime): boolean {
-        return this.value.getTime() < other.getValue().getTime();
-    }
+  greaterThan(other: DateTime): boolean {
+    return this.value.getTime() > other.getValue().getTime();
+  }
 
-    equals(other: DateTime): boolean {
-        return this.value.getTime() === other.getValue().getTime();
-    }
+  lessThan(other: DateTime): boolean {
+    return this.value.getTime() < other.getValue().getTime();
+  }
 
-    isFuture(): boolean {
-        return this.greaterThan(DateTime.now());
-    }
+  equals(other: DateTime): boolean {
+    return this.value.getTime() === other.getValue().getTime();
+  }
 
-    isPast(): boolean {
-        return this.lessThan(DateTime.now());
-    }
+  isFuture(): boolean {
+    return this.greaterThan(DateTime.now());
+  }
 
-    addMinutes(minutes: number): DateTime {
-        const newDate = _addMinutes(this.value, minutes);
-        return new DateTime(newDate);
-    }
+  isPast(): boolean {
+    return this.lessThan(DateTime.now());
+  }
 
-    addDays(days: number): DateTime {
-        const newDate = _addDays(this.value, days);
-        return DateTime.from(newDate);
-    }
+  addMinutes(minutes: number): DateTime {
+    const newDate = _addMinutes(this.value, minutes);
+    return new DateTime(newDate);
+  }
 
-    subtractDays(days: number): DateTime {
-        const newDate = subDays(this.value, days);
-        return DateTime.from(newDate);
-    }
+  addDays(days: number): DateTime {
+    const newDate = _addDays(this.value, days);
+    return DateTime.from(newDate);
+  }
 
-    subtractMilliseconds(milliseconds: number): DateTime {
-        const newDate = subMilliseconds(this.value, milliseconds);
-        return DateTime.from(newDate);
-    }
+  subtractDays(days: number): DateTime {
+    const newDate = subDays(this.value, days);
+    return DateTime.from(newDate);
+  }
 
-    static diffInMilliseconds(endTime: DateTime, startTime: DateTime): number {
-        return differenceInMilliseconds(endTime.getValue(), startTime.getValue());
-    }
+  subtractMilliseconds(milliseconds: number): DateTime {
+    const newDate = subMilliseconds(this.value, milliseconds);
+    return DateTime.from(newDate);
+  }
 
-    toTimeString(): string {
-        return formatToTimeString(this.value);
-    }
+  static diffInMilliseconds(endTime: DateTime, startTime: DateTime): number {
+    return differenceInMilliseconds(endTime.getValue(), startTime.getValue());
+  }
 
-    toDateString(): string {
-        return formatToDateString(this.value);
-    }
+  toTimeString(): string {
+    return formatToTimeString(this.value);
+  }
 
-    toISOString(): string {
-        return this.value.toISOString();
-    }
+  toDateString(): string {
+    return formatToDateString(this.value);
+  }
 
-    getUTCFullYear(): number {
-        return this.value.getUTCFullYear();
-    }
+  toISOString(): string {
+    return this.value.toISOString();
+  }
 
-    toJSON(): string {
-        return this.toISOString();
-    }
+  getUTCFullYear(): number {
+    return this.value.getUTCFullYear();
+  }
+
+  toJSON(): string {
+    return this.toISOString();
+  }
 }

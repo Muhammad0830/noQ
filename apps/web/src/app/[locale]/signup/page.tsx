@@ -43,7 +43,7 @@ export default function SignUp() {
     `w-full rounded-lg border bg-white py-3 pl-10 pr-4 text-gray-900 outline-none focus:ring-2 ${
       hasError
         ? "border-red-500 focus:ring-red-500"
-        : "border-gray-300 focus:ring-blue-500"
+        : "border-gray-300 focus:ring-primary"
     }`;
 
   const validateEmail = (email: string) => {
@@ -222,7 +222,7 @@ export default function SignUp() {
       <div className="w-full max-w-md">
         <div className="mb-5 text-center sm:mb-8">
           <Link href="/home" className="mb-4 inline-flex items-center gap-2">
-            <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-linear-to-br from-blue-600 to-purple-600 text-2xl font-bold text-white">
+            <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-linear-to-br from-primary to-primary text-2xl font-bold text-white">
               N
             </div>
             <span className="text-2xl font-bold text-gray-900">NoQ</span>
@@ -264,7 +264,7 @@ export default function SignUp() {
                     setFormData({ ...formData, name: e.target.value })
                   }
                   placeholder={t("auth.register.fullNamePlaceholder")}
-                  className="w-full rounded-lg border border-gray-300 bg-white py-3 pl-10 pr-4 text-gray-900 outline-none focus:ring-2 focus:ring-blue-500"
+                  className="w-full rounded-lg border border-gray-300 bg-white py-3 pl-10 pr-4 text-gray-900 outline-none focus:ring-2 focus:ring-primary"
                   disabled={isLoading}
                 />
               </div>
@@ -365,7 +365,7 @@ export default function SignUp() {
                     setFormData({ ...formData, password: e.target.value })
                   }
                   placeholder={t("auth.register.passwordPlaceholder")}
-                  className="w-full rounded-lg border border-gray-300 bg-white py-3 pl-10 pr-12 text-gray-900 outline-none focus:ring-2 focus:ring-blue-500"
+                  className="w-full rounded-lg border border-gray-300 bg-white py-3 pl-10 pr-12 text-gray-900 outline-none focus:ring-2 focus:ring-primary"
                   disabled={isLoading}
                 />
                 <button
@@ -441,11 +441,11 @@ export default function SignUp() {
               />
               <span className="text-sm text-gray-600">
                 Men{" "}
-                <span className="text-blue-600">
+                <span className="text-primary">
                   Foydalanish shartlari
                 </span>{" "}
                 va{" "}
-                <span className="text-blue-600">
+                <span className="text-primary">
                   Maxfiylik siyosati
                 </span>
                 ni qabul qilaman
@@ -461,7 +461,7 @@ export default function SignUp() {
             <button
               type="submit"
               disabled={isLoading}
-              className="flex w-full items-center justify-center gap-2 rounded-lg bg-linear-to-r from-blue-600 to-purple-600 py-3 font-semibold text-white transition-all hover:shadow-lg hover:from-blue-700 hover:to-purple-700 disabled:cursor-not-allowed disabled:opacity-50"
+              className="flex w-full items-center justify-center gap-2 rounded-lg bg-linear-to-r from-primary to-primary py-3 font-semibold text-white transition-all hover:shadow-lg hover:from-primary hover:to-primary disabled:cursor-not-allowed disabled:opacity-50"
             >
               {isLoading ? (
                 <>
@@ -479,7 +479,7 @@ export default function SignUp() {
             Hisobingiz bormi?{" "}
             <Link
               href="/login"
-              className="font-semibold text-blue-600 hover:underline"
+              className="font-semibold text-primary hover:underline"
             >
               {t("nav.signin")}
             </Link>

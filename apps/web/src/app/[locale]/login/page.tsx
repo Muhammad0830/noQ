@@ -54,7 +54,7 @@ export default function Login() {
       <div className="w-full max-w-md">
         <div className="mb-5 text-center sm:mb-8">
           <Link href="/home" className="mb-4 inline-flex items-center gap-2">
-            <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-linear-to-br from-blue-600 to-purple-600 text-2xl font-bold text-white">
+            <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-linear-to-br from-primary to-primary text-2xl font-bold text-white">
               N
             </div>
             <span className="text-2xl font-bold text-gray-900">NoQ</span>
@@ -176,7 +176,7 @@ export default function Login() {
               </label>
               <Link
                 href={asRoute("/forgot-password")}
-                className="self-start text-sm text-right text-blue-600 hover:underline sm:self-auto"
+                className="self-start text-sm text-right text-primary hover:underline sm:self-auto"
               >
                 {t("auth.login.forgotPassword")}
               </Link>
@@ -185,7 +185,7 @@ export default function Login() {
             <button
               type="submit"
               disabled={isLoading}
-              className="flex w-full items-center justify-center gap-2 rounded-lg bg-linear-to-r from-blue-600 to-purple-600 py-3 font-semibold text-white transition-all hover:shadow-lg hover:from-blue-700 hover:to-purple-700 disabled:cursor-not-allowed disabled:opacity-50"
+              className="flex w-full items-center justify-center gap-2 rounded-lg bg-linear-to-r from-primary to-primary py-3 font-semibold text-white transition-all hover:shadow-lg hover:from-primary hover:to-primary disabled:cursor-not-allowed disabled:opacity-50"
             >
               {isLoading ? (
                 <>
@@ -202,7 +202,7 @@ export default function Login() {
             {t("auth.login.noAccount")}{" "}
             <Link
               href="/signup"
-              className="font-semibold text-blue-600 hover:underline"
+              className="font-semibold text-primary hover:underline"
             >
               {t("nav.signup")}
             </Link>

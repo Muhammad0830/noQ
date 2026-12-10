@@ -33,7 +33,7 @@ export default function AuthRequiredDialog({
           <Link onClick={onClose} href="/login">
             <button
               type="button"
-              className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-linear-to-r from-blue-600 to-purple-600 px-4 text-sm font-semibold text-white transition hover:brightness-105"
+              className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-linear-to-r from-primary to-primary px-4 text-sm font-semibold text-white transition hover:brightness-105"
             >
               <LogIn className="h-4 w-4" />
               {t("user.history.authRequiredAction")}

@@ -89,7 +89,7 @@ export default function ProfileAvatarSection({
           onClick={() =>
             document.getElementById("profile-image-input")?.click()
           }
-          className="absolute bottom-0 right-0  inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#F49B33] text-white shadow-lg transition hover:bg-blue-600"
+          className="absolute bottom-0 right-0  inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#F49B33] text-white shadow-lg transition hover:bg-primary"
           aria-label="Update profile image"
           title="Click to change profile image"
         >

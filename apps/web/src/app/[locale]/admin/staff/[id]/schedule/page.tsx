@@ -88,7 +88,7 @@ export default function StaffSchedule({ params }: { params: { id: string } }) {
               </div>
             ))}
           </div>
-          <button className="mt-4 px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700">
+          <button className="mt-4 px-6 py-2 bg-primary text-white rounded-lg hover:bg-primary">
             Update Working Hours
           </button>
         </div>
@@ -120,7 +120,7 @@ export default function StaffSchedule({ params }: { params: { id: string } }) {
                     <div key={`${day}-${hour}`} className="min-h-15 border-l relative">
                       {appointment && (
                         <div 
-                          className="absolute inset-x-1 bg-blue-100 border-l-4 border-blue-600 p-2 rounded"
+                          className="absolute inset-x-1 bg-blue-100 border-l-4 border-primary p-2 rounded"
                           style={{ 
                             height: `${appointment.durationMin * 60}px`,
                             zIndex: 10 
@@ -142,7 +142,7 @@ export default function StaffSchedule({ params }: { params: { id: string } }) {
         <div className="bg-white rounded-lg shadow-sm p-6 mt-6">
           <div className="flex justify-between items-center mb-4">
             <h3 className="font-bold">Time Off Requests</h3>
-            <button className="px-4 py-2 border border-blue-600 text-blue-600 rounded-lg hover:bg-blue-50">
+            <button className="px-4 py-2 border border-primary text-primary rounded-lg hover:bg-blue-50">
               Request Time Off
             </button>
           </div>

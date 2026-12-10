@@ -37,7 +37,7 @@ export default function UserPanelBottomNav({
             href={item.href}
             className={cn(
               "flex-1 flex flex-col items-center justify-center gap-1 py-2 px-1 transition-colors",
-              isActive(item.activePatterns) ? "text-blue-600" : "text-gray-600 hover:text-gray-900",
+              isActive(item.activePatterns) ? "text-primary" : "text-gray-600 hover:text-gray-900",
             )}
             onClick={(e) => {
               if (!user && protectedRoutes.has(item.href)) {
@@ -47,7 +47,7 @@ export default function UserPanelBottomNav({
             }}
           >
             <div
-              className={isActive(item.activePatterns) ? "text-blue-600" : ""}
+              className={isActive(item.activePatterns) ? "text-primary" : ""}
             >
               <Icon className="w-6 h-6" />
             </div>

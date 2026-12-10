@@ -112,7 +112,7 @@ export default function MyBookings() {
             <>
               <BookingPanelTitle
                 title="user.history.nextAppointment"
-                icon={<span className="h-1.5 w-1.5 rounded-full bg-blue-600" />}
+                icon={<span className="h-1.5 w-1.5 rounded-full bg-primary" />}
                 labelText={STATUS_LABELS[BookingStatus.IN_PROGRESS]}
                 labelClassName="border-[#f49b33]/50 bg-[#f49b33]/20 text-[#f49b33]" />
 
