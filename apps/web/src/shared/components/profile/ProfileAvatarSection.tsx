@@ -105,7 +105,7 @@ export default function ProfileAvatarSection({
             type="button"
             onClick={handleSaveImage}
             disabled={isProfileUpdating || isLoading}
-            className="rounded-lg bg-teal-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-teal-700"
+            className="rounded-lg bg-primary px-4 py-2 text-sm font-medium text-white transition hover:bg-primary"
           >
             {isProfileUpdating ? t("common.saving") : t("common.save")}
           </button>

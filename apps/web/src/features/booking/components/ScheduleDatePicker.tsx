@@ -74,6 +74,8 @@ const ScheduleDatePicker: FC<ScheduleDatePickerProps> = ({
         weekday: "short",
     })
 
+    console.log("selectedDate", selectedDate)
+
     return (
         <section className="mb-6">
             <div className="flex flex-col items-center gap-2">
@@ -108,7 +110,7 @@ const ScheduleDatePicker: FC<ScheduleDatePickerProps> = ({
 
                 <div className="w-full grid grid-cols-5 gap-2">
                     {visibleDates.map((date) => {
-                        const isSelected = selectedDate.getTime() === date.getTime();
+                        const isSelected = startOfDay(selectedDate).getTime() === startOfDay(date).getTime();
 
                         return (
                             <button

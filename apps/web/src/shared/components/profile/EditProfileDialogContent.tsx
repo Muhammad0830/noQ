@@ -36,7 +36,7 @@ const EditProfileDialogContent: FC<EditProfileDialogContentType> = ({
                             name: event.target.value,
                         }))
                     }
-                    className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-800 outline-none focus:ring-2 focus:ring-teal-500"
+                    className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-800 outline-none focus:ring-2 focus:ring-primary"
                 />
             </div>
 
@@ -53,7 +53,7 @@ const EditProfileDialogContent: FC<EditProfileDialogContentType> = ({
                             phoneNumber: event.target.value,
                         }))
                     }
-                    className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-800 outline-none focus:ring-2 focus:ring-teal-500"
+                    className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-800 outline-none focus:ring-2 focus:ring-primary"
                 />
             </div>
 
@@ -74,7 +74,7 @@ const EditProfileDialogContent: FC<EditProfileDialogContentType> = ({
                     type="button"
                     onClick={handleSavePersonalInfo}
                     disabled={isSaving}
-                    className="flex h-12 w-full items-center justify-center rounded-xl bg-teal-600 px-4 text-base font-semibold text-white transition hover:bg-teal-700 disabled:opacity-60"
+                    className="flex h-12 w-full items-center justify-center rounded-xl bg-primary px-4 text-base font-semibold text-white transition hover:bg-primary disabled:opacity-60"
                 >
                     {isSaving ? "Saqlanmoqda..." : "Saqlash"}
                 </button>

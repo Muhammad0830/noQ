@@ -20,6 +20,7 @@ import {
     saveShopToStorage,
     subscribeShop
 } from "@/stores/shopStorage";
+import { usePathname } from "@/i18n/navigation";
 
 interface ShopContextType {
     shop: Shop | null;
@@ -32,6 +33,7 @@ export function ShopProvider({ children }: { children: ReactNode }) {
     const { user, isLoading } = useAuth();
     const { setProviderMode, providerMode } = useProviderMode();
     const router = useRouter();
+    const pathname = usePathname();
 
     const { selectedShopId, shop, isReady } = useSyncExternalStore(
         subscribeShop,
@@ -74,7 +76,7 @@ export function ShopProvider({ children }: { children: ReactNode }) {
             return;
         }
 
-        if (!providerMode) {
+        if (!providerMode && pathname.startsWith("/admin")) {
             router.replace("/profile" as Route);
             return;
         }
@@ -97,7 +99,8 @@ export function ShopProvider({ children }: { children: ReactNode }) {
         isLoading,
         providerMode,
         selectedShopId,
-        setProviderMode
+        setProviderMode,
+        pathname
     ])
 
     return (

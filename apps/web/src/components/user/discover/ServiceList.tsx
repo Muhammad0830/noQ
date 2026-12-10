@@ -79,7 +79,7 @@ const ServiceList: FC<ServiceListProps> = ({
                                                 ? `${formatPrice(priceValue, locale)} ${t("common.currency")}`
                                                 : "--"}
                                         </p>
-                                        <span className="mt-1 inline-block text-[10px] font-semibold text-emerald-500">
+                                        <span className="mt-1 inline-block text-[10px] font-semibold text-primary">
                                             {t("user.services.book").toUpperCase()}
                                         </span>
                                     </div>

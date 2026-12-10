@@ -47,13 +47,13 @@ const ServiceTab: FC<ServiceTabProps> = ({
                         <div className="flex flex-col gap-2 ml-4 shrink-0">
                             <div className="text-right">
                                 <p
-                                    className="text-base sm:text-lg font-bold text-teal-600"
+                                    className="text-base sm:text-lg font-bold text-primary"
                                     style={{ overflowWrap: "anywhere" }}
                                 >
                                     {formatPrice(service.price || 0, locale)} {t("common.currency")}
                                 </p>
                             </div>
-                            <button className="px-4 sm:px-6 py-2 bg-teal-500 text-white text-xs sm:text-sm font-medium rounded-full hover:bg-teal-600 transition whitespace-nowrap text-center">
+                            <button className="px-4 sm:px-6 py-2 bg-primary text-white text-xs sm:text-sm font-medium rounded-full hover:bg-primary transition whitespace-nowrap text-center">
                                 {t("user.services.book")}
                             </button>
                         </div>

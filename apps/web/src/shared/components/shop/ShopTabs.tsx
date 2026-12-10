@@ -38,7 +38,7 @@ const ShopTabs: FC<ShopTabsProps> = ({
                             key={tab}
                             onClick={() => setActiveTab(tab)}
                             className={`pb-3 font-medium text-xs sm:text-sm capitalize transition-colors whitespace-nowrap ${activeTab === tab
-                                ? "text-teal-600 border-b-2 border-teal-600"
+                                ? "text-primary border-b-2 border-primary"
                                 : "text-gray-600 hover:text-gray-900"
                                 }`}
                         >
